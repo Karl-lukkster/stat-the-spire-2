@@ -1,0 +1,71 @@
+html {
+	font-family: sans-serif;
+	background-color: #DDE9F5;
+}
+
+.character {
+	float: left;
+	height: 100%;
+	width: 50%;
+	background-repeat: no-repeat;
+	background-size: contain;
+    background-position: center;
+    cursor: pointer;
+}
+
+.DEFECT {
+	background-image: url("https://cdn.spire-codex.com/characters/char_select_defect.png");
+}
+.IRONCLAD {
+	background-image: url("https://cdn.spire-codex.com/characters/char_select_ironclad.png");
+}
+.NECROBINDER {
+	background-image: url("https://cdn.spire-codex.com/characters/char_select_necrobinder.png");
+}
+.REGENT {
+	background-image: url("https://cdn.spire-codex.com/characters/char_select_regent.png");
+}
+.SILENT {
+	background-image: url("https://cdn.spire-codex.com/characters/char_select_silent.png");
+}
+
+#statsTable {
+	width: 100%;
+}
+#statsTable tr th {
+	background-color: darkgrey;
+}
+#statsTable tr {
+    text-align: left;
+    background-color: white;
+}
+#statsTable tr:nth-child(even) {
+	background-color: lightgrey;
+}
+#statsTable tr:hover {
+	background-color: lightblue;
+}
+table, th, td {
+	border: 1px solid black;
+	border-collapse: collapse;
+}
+
+#sorter {
+	margin-bottom: 8px;
+}
+.twohundred {
+	width: 195px;
+}
+#searchbar {
+	width: 198px;
+}
+.ninety {
+	width: 90px;
+}
+button[aria-pressed="true"] {
+  background-color: dimgrey;
+  color: white;
+}
+#refresh {
+	float: right;
+}

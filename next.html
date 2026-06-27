@@ -1,0 +1,18 @@
+<html>
+	<head>
+		<title>Stat the Spire 2</title>
+		<link rel="stylesheet" type="text/css" href="index.css">
+		<script src="index.js"></script>
+	</head>
+	<body>
+		<div id="left" onclick="window.location.reload();" class="character"></div>
+		<div id="right" onclick="window.location.reload();" class="character"></div>
+	</body>
+	<script>
+		(async() => {
+			await loadCharacters();
+			left.classList.add(pickachar(singleplayed).substring(10));
+			right.classList.add(pickachar(multiplayed).substring(10));
+		})()
+	</script>
+</html>

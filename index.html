@@ -1,0 +1,27 @@
+<html>
+	<head>
+		<title>Stat the Spire 2</title>
+		<link rel="stylesheet" type="text/css" href="index.css">
+		<script src="index.js"></script>
+	</head>
+	<body>
+		<div id="sorter">
+			<input id="searchbar" type="text" oninput="loadTable()">
+			<button id="ironclad" class="ninety" onclick="toggleButton(this)">Ironclad</button>
+			<button id="silent" class="ninety" onclick="toggleButton(this)">Silent</button>
+			<button id="regent" class="ninety" onclick="toggleButton(this)">Regent</button>
+			<button id="necrobinder" class="ninety" onclick="toggleButton(this)">Necrobinder</button>
+			<button id="defect" class="ninety" onclick="toggleButton(this)">Defect</button>
+			<button id="colorless" class="ninety" onclick="toggleButton(this)">Colorless</button>
+			<button id="event" class="ninety" onclick="toggleButton(this)">Event</button>
+			<button id="curse" class="ninety" onclick="toggleButton(this)">Curse</button>
+			<button id="refresh" onclick="loadPersonal()">Refresh Cache</button>
+		</div>
+		<table id="statsTable"></table>
+	</body>
+	<script>
+		(async() => {
+			await loadCache();
+		})()
+	</script>
+</html>
