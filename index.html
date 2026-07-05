@@ -7,14 +7,20 @@
 	<body>
 		<div id="sorter">
 			<input id="searchbar" type="text" oninput="loadTable()">
-			<button id="ironclad" class="ninety" onclick="toggleButton(this)">Ironclad</button>
-			<button id="silent" class="ninety" onclick="toggleButton(this)">Silent</button>
-			<button id="regent" class="ninety" onclick="toggleButton(this)">Regent</button>
-			<button id="necrobinder" class="ninety" onclick="toggleButton(this)">Necrobinder</button>
-			<button id="defect" class="ninety" onclick="toggleButton(this)">Defect</button>
-			<button id="colorless" class="ninety" onclick="toggleButton(this)">Colorless</button>
-			<button id="event" class="ninety" onclick="toggleButton(this)">Event</button>
-			<button id="curse" class="ninety" onclick="toggleButton(this)">Curse</button>
+			<button id="ironclad" class="color ninety" onclick="toggleButton(this)">Ironclad</button>
+			<button id="silent" class="color ninety" onclick="toggleButton(this)">Silent</button>
+			<button id="regent" class="color ninety" onclick="toggleButton(this)">Regent</button>
+			<button id="necrobinder" class="color ninety" onclick="toggleButton(this)">Necrobinder</button>
+			<button id="defect" class="color ninety" onclick="toggleButton(this)">Defect</button>
+			<button id="colorless" class="color ninety" onclick="toggleButton(this)">Colorless</button>
+			<button id="event" class="color ninety" onclick="toggleButton(this)">Event</button>
+			<button id="curse" class="color ninety" onclick="toggleButton(this)">Curse</button>
+
+			<button id="Common" class="rarity ninety" onclick="toggleButton(this)">Common</button>
+			<button id="Uncommon" class="rarity ninety" onclick="toggleButton(this)">Uncommon</button>
+			<button id="Rare" class="rarity ninety" onclick="toggleButton(this)">Rare</button>
+			<button id="Ancient" class="rarity ninety" onclick="toggleButton(this)">Ancient</button>
+
 			<button id="refresh" onclick="loadPersonal()">Refresh Cache</button>
 		</div>
 		<table id="statsTable"></table>

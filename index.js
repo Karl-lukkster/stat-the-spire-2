@@ -210,20 +210,38 @@ function isFilterdIn(key) {
 		return false;
 	}
 	if (searchbar.value === '' || key.toLowerCase().includes(searchbar.value.toLowerCase())) {
-		for (const btn of document.getElementsByClassName("ninety")) {
-			if (btn.getAttribute("aria-pressed") === "true") {
-				return getCardColor(key) === btn.id;
-			}
+		if (matchesFilter("color", getCardColor(key))) {
+			return matchesFilter("rarity", getCardRarity(key));
 		}
-		return true;
 	}
 	return false;
+}
+
+function matchesFilter(colorOrRarity, value) {
+	let enabled = false;
+	for (const btn of document.getElementsByClassName(colorOrRarity)) {
+		if (btn.getAttribute("aria-pressed") === "true") {
+			enabled = true;
+			if (value === btn.id) {
+				return true;
+			}
+		}
+	}
+	return !enabled;
 }
 
 function getCardColor(cardId) {
 	for (const card of allCards) {
 		if (cardId.substring(5) === card.id) {
 			return card.color;
+		}
+	}
+}
+
+function getCardRarity(cardId) {
+	for (const card of allCards) {
+		if (cardId.substring(5) === card.id) {
+			return card.rarity;
 		}
 	}
 }
@@ -273,9 +291,6 @@ function pickachar(singleOrMulti) {
 
 function toggleButton(button) {
 	const isPressed = button.getAttribute("aria-pressed") === "true";
-	for (const btn of document.getElementsByClassName("ninety")) {
-		btn.setAttribute("aria-pressed", false);
-	}
 	button.setAttribute("aria-pressed", !isPressed);
 	loadTable();
 }
