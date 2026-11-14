@@ -1,6 +1,12 @@
 const myId = 76561198134545174;
-let singleplayed = {};
-let multiplayed = {};
+
+let sstandard = {};
+let mstandard = {};
+let sblitz = {};
+let mblitz = {};
+let sdread = {};
+let mdread = {};
+
 let stats = {};
 let allCards = [];
 
@@ -258,20 +264,51 @@ async function loadCharacters() {
 		});
 		const json = await file.json();
 		for (const player of json.players) {
-			if (player.id === myId) {
-				if (!multiplayed[player.character]) {
-					multiplayed[player.character] = 0;
+			if (json.game_mode === "blitz") {
+				if (player.id === myId) {
+					addX(mblitz, player.character, 1);
 				}
-				multiplayed[player.character] += 1;
+				if (player.id === 1) {
+					addX(sblitz, player.character, 1);
+				}
 			}
-			if (player.id === 1) {
-				if (!singleplayed[player.character]) {
-					singleplayed[player.character] = 0;
+			else if (json.game_mode === "dread") {
+				if (player.id === myId) {
+					addX(mdread, player.character, 1);
 				}
-				singleplayed[player.character] += 1;
+				if (player.id === 1) {
+					addX(sdread, player.character, 1);
+				}
+			}
+			else if (json.game_mode === "standard") {
+				if (player.id === myId) {
+					addX(mstandard, player.character, 1);
+				}
+				if (player.id === 1) {
+					addX(sstandard, player.character, 1);
+				}
 			}
 		}
 	}
+	addX(mblitz, "CHARACTER.FOOL", -3);
+	addX(mstandard, "CHARACTER.FOOL", 20);
+	addX(sstandard, "CHARACTER.FOOL", 5);
+
+	const modes = [mblitz, sblitz, mdread, sdread, mstandard, sstandard];
+	const characters = ["CHARACTER.DEFECT", "CHARACTER.FOOL", "CHARACTER.IRONCLAD", "CHARACTER.NECROBINDER", "CHARACTER.REGENT", "CHARACTER.SILENT"]
+	for (let mode of modes) {
+		for (const character of characters) {
+			addX(mode, character, 0);
+		}
+	}
+}
+
+function addX(obj, value, x) {
+	value = value.substring(10);
+	if (!obj[value]) {
+		obj[value] = 0;
+	}
+	obj[value] += x;
 }
 
 function pickachar(singleOrMulti) {

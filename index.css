@@ -1,32 +1,73 @@
 html {
 	font-family: sans-serif;
 	background-color: #DDE9F5;
+	cursor: pointer;
 }
 
-.character {
-	float: left;
+#grid {
+  display: grid;
+  grid-template-columns: 240px 1fr 1fr 1fr;
+  grid-template-rows: 125px 1fr 1fr;
+  min-height: 100%;
+}
+
+#ts {
+	background-image: url("https://cdn.spire-codex.com/game/v0.110.0/assets/ui/main_menu/submenu_standard.webp");
+}
+#tb {
+	background-image: url("https://cdn.spire-codex.com/game/v0.110.0/assets/ui/main_menu/submenu_card_library.webp");
+}
+#td {
+	background-image: url("https://cdn.spire-codex.com/game/v0.110.0/assets/ui/main_menu/submenu_unknown.webp");
+}
+#st {
+	background-image: url("https://cdn.spire-codex.com/game/v0.110.0/assets/ui/main_menu/submenu_host.webp");
+}
+#mt {
+	background-image: url("https://cdn.spire-codex.com/game/v0.110.0/assets/ui/main_menu/submenu_join.webp");
+}
+
+.mode {
+	display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: xx-large;
+  color: white;
+  -webkit-text-stroke: 40px black;
+  paint-order: stroke fill;
+}
+.box {
 	height: 100%;
-	width: 50%;
 	background-repeat: no-repeat;
-	background-size: contain;
-    background-position: center;
-    cursor: pointer;
+	background-size: cover;
+  background-position: center;
+  border: 2px solid #333;
+  box-sizing: border-box;
+}
+.corner {
+	box-sizing: border-box;
+  border-right: 2px solid #333;
+  border-bottom: 2px solid #333;
+  background: linear-gradient(to bottom right, #DDE9F5 50%, #333 50%);
 }
 
 .DEFECT {
-	background-image: url("https://cdn.spire-codex.com/characters/char_select_defect.png");
+	background-image: url("https://cdn.spire-codex.com/backgrounds/char_select_defect.webp");
 }
 .IRONCLAD {
-	background-image: url("https://cdn.spire-codex.com/characters/char_select_ironclad.png");
+	background-image: url("https://cdn.spire-codex.com/backgrounds/char_select_ironclad.webp");
 }
 .NECROBINDER {
-	background-image: url("https://cdn.spire-codex.com/characters/char_select_necrobinder.png");
+	background-image: url("https://cdn.spire-codex.com/backgrounds/char_select_necrobinder.webp");
 }
 .REGENT {
-	background-image: url("https://cdn.spire-codex.com/characters/char_select_regent.png");
+	background-image: url("https://cdn.spire-codex.com/backgrounds/char_select_regent.webp");
 }
 .SILENT {
-	background-image: url("https://cdn.spire-codex.com/characters/char_select_silent.png");
+	background-image: url("https://cdn.spire-codex.com/backgrounds/char_select_silent.webp");
+}
+.FOOL {
+	background-image: url("https://cdn.spire-codex.com/backgrounds/char_select_fool.webp");
 }
 
 #statsTable {

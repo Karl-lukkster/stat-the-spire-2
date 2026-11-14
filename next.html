@@ -1,18 +1,34 @@
-<html>
+<html onclick="window.location.reload();">
 	<head>
 		<title>Stat the Spire 2</title>
 		<link rel="stylesheet" type="text/css" href="index.css">
 		<script src="index.js"></script>
 	</head>
 	<body>
-		<div id="left" onclick="window.location.reload();" class="character"></div>
-		<div id="right" onclick="window.location.reload();" class="character"></div>
+		<div id="grid">
+			<div id="tl" class="corner"></div>
+			<div id="ts" class="box mode">Standard</div>
+			<div id="tb" class="box mode">Blitz</div>
+			<div id="td" class="box mode">Dread</div>
+			<div id="st" class="box mode">Single Player</div>
+			<div id="ss" class="box"></div>
+			<div id="sb" class="box"></div>
+			<div id="sd" class="box"></div>
+			<div id="mt" class="box mode">Multi Player</div>
+			<div id="ms" class="box"></div>
+			<div id="mb" class="box"></div>
+			<div id="md" class="box"></div>
+		</div>
 	</body>
 	<script>
 		(async() => {
 			await loadCharacters();
-			left.classList.add(pickachar(singleplayed).substring(10));
-			right.classList.add(pickachar(multiplayed).substring(10));
+			ss.classList.add(pickachar(sstandard));
+			sb.classList.add(pickachar(sblitz));
+			sd.classList.add(pickachar(sdread));
+			ms.classList.add(pickachar(mstandard));
+			mb.classList.add(pickachar(mblitz));
+			md.classList.add(pickachar(mdread));
 		})()
 	</script>
 </html>
