@@ -1,11 +1,15 @@
 const myId = 76561198134545174;
 
-let sstandard = {};
-let mstandard = {};
-let sblitz = {};
-let mblitz = {};
-let sdread = {};
-let mdread = {};
+const standard = "standard";
+const blitz = "blitz";
+const dread = "dread";
+const single = "single";
+const multi = "multi";
+const w = "w";
+const l = "l";
+const t = "t";
+
+let played = {};
 
 let stats = {};
 let allCards = [];
@@ -253,6 +257,19 @@ function getCardRarity(cardId) {
 }
 
 async function loadCharacters() {
+	const modes = [single+standard, multi+standard, single+blitz, multi+blitz, single+dread, multi+dread];
+	const characters = ["CHARACTER.DEFECT", "CHARACTER.FOOL", "CHARACTER.IRONCLAD", "CHARACTER.NECROBINDER", "CHARACTER.REGENT", "CHARACTER.SILENT"]
+	for (let mode of modes) {
+		played[mode] = {};
+		for (const character of characters) {
+			played[mode][character] = {
+				w: 0,
+				l: 0,
+				t: 0
+			};
+		}
+	}
+
 	const loFilesRes = await fetch('./list.php', {
 		method: 'GET'
 	});
@@ -263,67 +280,44 @@ async function loadCharacters() {
 			method: 'GET'
 		});
 		const json = await file.json();
+		let won = l;
+		if (json.win) {
+			won = w;
+		}
 		for (const player of json.players) {
-			if (json.game_mode === "blitz") {
-				if (player.id === myId) {
-					addX(mblitz, player.character, 1);
-				}
-				if (player.id === 1) {
-					addX(sblitz, player.character, 1);
-				}
+			if (player.id === 1) {
+				played[single + json.game_mode][player.character][won] += 1;
 			}
-			else if (json.game_mode === "dread") {
-				if (player.id === myId) {
-					addX(mdread, player.character, 1);
-				}
-				if (player.id === 1) {
-					addX(sdread, player.character, 1);
-				}
-			}
-			else if (json.game_mode === "standard") {
-				if (player.id === myId) {
-					addX(mstandard, player.character, 1);
-				}
-				if (player.id === 1) {
-					addX(sstandard, player.character, 1);
-				}
+			else if (player.id === myId) {
+				played[multi + json.game_mode][player.character][won] += 1;
 			}
 		}
 	}
-	addX(mblitz, "CHARACTER.FOOL", -3);
-	addX(mstandard, "CHARACTER.FOOL", 20);
-	addX(sstandard, "CHARACTER.FOOL", 5);
-
-	const modes = [mblitz, sblitz, mdread, sdread, mstandard, sstandard];
-	const characters = ["CHARACTER.DEFECT", "CHARACTER.FOOL", "CHARACTER.IRONCLAD", "CHARACTER.NECROBINDER", "CHARACTER.REGENT", "CHARACTER.SILENT"]
-	for (let mode of modes) {
-		for (const character of characters) {
-			addX(mode, character, 0);
-		}
-	}
+	
+	played[single + standard]["CHARACTER.DEFECT"][t] -= 2;
+	played[single + standard]["CHARACTER.FOOL"][t] -= 9;
+	played[single + standard]["CHARACTER.REGENT"][t] -= 3;
+	played[single + standard]["CHARACTER.SILENT"][t] -= 2;
+	played[multi + standard]["CHARACTER.FOOL"][t] += 20;
+	played[multi + blitz]["CHARACTER.FOOL"][t] -= 3;
 }
 
-function addX(obj, value, x) {
-	value = value.substring(10);
-	if (!obj[value]) {
-		obj[value] = 0;
-	}
-	obj[value] += x;
-}
-
-function pickachar(singleOrMulti) {
+function pickachar(singleOrMulti, div) {
 	let count = Number.MAX_SAFE_INTEGER;
 	let min = [];
 	for (const [key, value] of Object.entries(singleOrMulti)) {
-		if (value < count) {
-			count = value;
+		let sum = value[w] + value[l] + value[t];
+		if (sum < count) {
+			count = sum;
 			min = [key];
 		}
-		else if (value === count) {
+		else if (sum === count) {
 			min.push(key);
 		}
 	}
-	return min[Math.floor(Math.random() * min.length)];
+	let key = min[Math.floor(Math.random() * min.length)];
+	div.classList.add(key.substring(10));
+	div.innerHTML = singleOrMulti[key][w] + " - " + singleOrMulti[key][l];
 }
 
 function toggleButton(button) {

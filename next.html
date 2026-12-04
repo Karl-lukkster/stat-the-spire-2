@@ -7,14 +7,14 @@
 	<body>
 		<div id="grid">
 			<div id="tl" class="corner"></div>
-			<div id="ts" class="box mode">Standard</div>
-			<div id="tb" class="box mode">Blitz</div>
-			<div id="td" class="box mode">Dread</div>
-			<div id="st" class="box mode">Single Player</div>
+			<div id="ts" class="box">Standard</div>
+			<div id="tb" class="box">Blitz</div>
+			<div id="td" class="box">Dread</div>
+			<div id="st" class="box">Single Player</div>
 			<div id="ss" class="box"></div>
 			<div id="sb" class="box"></div>
 			<div id="sd" class="box"></div>
-			<div id="mt" class="box mode">Multi Player</div>
+			<div id="mt" class="box">Multi Player</div>
 			<div id="ms" class="box"></div>
 			<div id="mb" class="box"></div>
 			<div id="md" class="box"></div>
@@ -23,12 +23,12 @@
 	<script>
 		(async() => {
 			await loadCharacters();
-			ss.classList.add(pickachar(sstandard));
-			sb.classList.add(pickachar(sblitz));
-			sd.classList.add(pickachar(sdread));
-			ms.classList.add(pickachar(mstandard));
-			mb.classList.add(pickachar(mblitz));
-			md.classList.add(pickachar(mdread));
+			pickachar(played[single+standard], ss);
+			pickachar(played[single+blitz], sb);
+			pickachar(played[single+dread], sd);
+			pickachar(played[multi+standard], ms);
+			pickachar(played[multi+blitz], mb);
+			pickachar(played[multi+dread], md);
 		})()
 	</script>
 </html>

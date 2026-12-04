@@ -5,10 +5,10 @@ html {
 }
 
 #grid {
-  display: grid;
-  grid-template-columns: 240px 1fr 1fr 1fr;
-  grid-template-rows: 125px 1fr 1fr;
-  min-height: 100%;
+	display: grid;
+	grid-template-columns: 240px 1fr 1fr 1fr;
+	grid-template-rows: 125px 1fr 1fr;
+	min-height: 100%;
 }
 
 #ts {
@@ -27,28 +27,26 @@ html {
 	background-image: url("https://cdn.spire-codex.com/game/v0.110.0/assets/ui/main_menu/submenu_join.webp");
 }
 
-.mode {
-	display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: xx-large;
-  color: white;
-  -webkit-text-stroke: 40px black;
-  paint-order: stroke fill;
-}
 .box {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: xx-large;
+	color: white;
+	-webkit-text-stroke: 40px black;
+	paint-order: stroke fill;
 	height: 100%;
 	background-repeat: no-repeat;
 	background-size: cover;
-  background-position: center;
-  border: 2px solid #333;
-  box-sizing: border-box;
+	background-position: center;
+	border: 2px solid #333;
+	box-sizing: border-box;
 }
 .corner {
 	box-sizing: border-box;
-  border-right: 2px solid #333;
-  border-bottom: 2px solid #333;
-  background: linear-gradient(to bottom right, #DDE9F5 50%, #333 50%);
+	border-right: 2px solid #333;
+	border-bottom: 2px solid #333;
+	background: linear-gradient(to bottom right, #DDE9F5 50%, #333 50%);
 }
 
 .DEFECT {
@@ -77,8 +75,8 @@ html {
 	background-color: darkgrey;
 }
 #statsTable tr {
-    text-align: left;
-    background-color: white;
+		text-align: left;
+		background-color: white;
 }
 #statsTable tr:nth-child(even) {
 	background-color: lightgrey;
@@ -104,8 +102,8 @@ table, th, td {
 	width: 90px;
 }
 button[aria-pressed="true"] {
-  background-color: dimgrey;
-  color: white;
+	background-color: dimgrey;
+	color: white;
 }
 #refresh {
 	float: right;
